@@ -1,0 +1,23 @@
+{
+  "name": "Solid Security",
+  "description": "Explain CCTV, smart alarms, and intercom packages for homes and shops, with a site-assessment request form.",
+  "tech": "next",
+  "type": "security",
+  "style": "solid",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "6f8808ca7aafe44583af8a1a7739781c5f6c84fdd271be57baff68a40c6eed22"
+  }
+}

@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Bastion Guard Systems",
+  "description": "Installed CCTV, smart alarm, and video intercom packages for homes and shops, with clear hardware specs and a site-assessment request form.",
+  "domain": "next-security-solid.jamstacks.net",
+  "timeZone": "America/New_York",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

@@ -2,111 +2,714 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --bg: #F2F3F0;
+  --surface: #FFFFFF;
+  --recessed: #E5E8E3;
+  --contrast: #111821;
+  --contrast-surface: #18222E;
+  --contrast-line: #2D3B4D;
+  --contrast-ink: #ECF0F4;
+  --contrast-muted: #A4B2C2;
+  --text: #121820;
+  --muted: #46515E;
+  --line: #C2CAD2;
+  --line-strong: #8996A4;
+  --grid-line: rgba(22, 61, 102, 0.055);
+  --grid-line-major: rgba(22, 61, 102, 0.125);
+  --decor-stroke: rgba(22, 61, 102, 0.21);
+  --decor-accent: rgba(179, 86, 0, 0.30);
+  --plate-shadow: 0 3px 0 rgba(18, 24, 32, 0.08), 0 12px 26px -18px rgba(18, 24, 32, 0.2);
+  --plate-highlight: rgba(255, 255, 255, 0.9);
+  --hero-glow: radial-gradient(circle at 78% 34%, rgba(22, 61, 102, 0.075), transparent 54%),
+    radial-gradient(circle at 14% 86%, rgba(179, 86, 0, 0.055), transparent 44%);
+  --recessed-texture: repeating-linear-gradient(
+    -45deg,
+    rgba(22, 61, 102, 0.02) 0 1px,
+    transparent 1px 12px
+  );
+  --led-glow-ok: 0 0 0 2px rgba(27, 107, 67, 0.18);
+  --led-glow-signal: 0 0 0 2px rgba(179, 86, 0, 0.18);
+  --accent: #163D66;
+  --accent-hover: #0F2C4C;
+  --accent-ink: #163D66;
+  --accent-on-dark: #68A8E8;
+  --on-accent: #FFFFFF;
+  --signal: #B35600;
+  --signal-soft: rgba(179, 86, 0, 0.13);
+  --signal-on-dark: #E8922D;
+  --status-ok: #1B6B43;
+  --status-ok-soft: rgba(27, 107, 67, 0.12);
+  --status-ok-on-dark: #4CD48F;
+  --focus: #163D66;
+  --map-filter: grayscale(0.18) contrast(1.04);
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --bg: #0D1218;
+    --surface: #141C24;
+    --recessed: #1A242F;
+    --contrast: #090D12;
+    --contrast-surface: #111821;
+    --contrast-line: #243140;
+    --contrast-ink: #ECF0F4;
+    --contrast-muted: #9AA8B8;
+    --text: #ECF0F4;
+    --muted: #9AA8B8;
+    --line: #2B3847;
+    --line-strong: #46596E;
+    --grid-line: rgba(154, 168, 184, 0.055);
+    --grid-line-major: rgba(130, 185, 240, 0.125);
+    --decor-stroke: rgba(130, 185, 240, 0.17);
+    --decor-accent: rgba(232, 146, 45, 0.3);
+    --plate-shadow: 0 4px 0 rgba(4, 7, 11, 0.55), 0 16px 32px -18px rgba(0, 0, 0, 0.72);
+    --plate-highlight: rgba(236, 240, 244, 0.08);
+    --hero-glow: radial-gradient(circle at 76% 36%, rgba(30, 82, 136, 0.25), transparent 54%),
+      radial-gradient(circle at 14% 86%, rgba(232, 146, 45, 0.1), transparent 44%);
+    --recessed-texture: repeating-linear-gradient(
+      -45deg,
+      rgba(130, 185, 240, 0.025) 0 1px,
+      transparent 1px 12px
+    );
+    --led-glow-ok: 0 0 8px rgba(63, 182, 122, 0.65);
+    --led-glow-signal: 0 0 8px rgba(232, 146, 45, 0.65);
+    --accent: #1E5288;
+    --accent-hover: #2763A3;
+    --accent-ink: #82B9F0;
+    --accent-on-dark: #82B9F0;
+    --on-accent: #FFFFFF;
+    --signal: #E8922D;
+    --signal-soft: rgba(232, 146, 45, 0.17);
+    --signal-on-dark: #E8922D;
+    --status-ok: #3FB67A;
+    --status-ok-soft: rgba(63, 182, 122, 0.16);
+    --focus: #E8922D;
+    --map-filter: grayscale(0.45) brightness(0.75) contrast(1.08);
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --bg: #0D1218;
+  --surface: #141C24;
+  --recessed: #1A242F;
+  --contrast: #090D12;
+  --contrast-surface: #111821;
+  --contrast-line: #243140;
+  --contrast-ink: #ECF0F4;
+  --contrast-muted: #9AA8B8;
+  --text: #ECF0F4;
+  --muted: #9AA8B8;
+  --line: #2B3847;
+  --line-strong: #46596E;
+  --grid-line: rgba(154, 168, 184, 0.055);
+  --grid-line-major: rgba(130, 185, 240, 0.125);
+  --decor-stroke: rgba(130, 185, 240, 0.17);
+  --decor-accent: rgba(232, 146, 45, 0.3);
+  --plate-shadow: 0 4px 0 rgba(4, 7, 11, 0.55), 0 16px 32px -18px rgba(0, 0, 0, 0.72);
+  --plate-highlight: rgba(236, 240, 244, 0.08);
+  --hero-glow: radial-gradient(circle at 76% 36%, rgba(30, 82, 136, 0.25), transparent 54%),
+    radial-gradient(circle at 14% 86%, rgba(232, 146, 45, 0.1), transparent 44%);
+  --recessed-texture: repeating-linear-gradient(
+    -45deg,
+    rgba(130, 185, 240, 0.025) 0 1px,
+    transparent 1px 12px
+  );
+  --led-glow-ok: 0 0 8px rgba(63, 182, 122, 0.65);
+  --led-glow-signal: 0 0 8px rgba(232, 146, 45, 0.65);
+  --accent: #1E5288;
+  --accent-hover: #2763A3;
+  --accent-ink: #82B9F0;
+  --accent-on-dark: #82B9F0;
+  --on-accent: #FFFFFF;
+  --signal: #E8922D;
+  --signal-soft: rgba(232, 146, 45, 0.17);
+  --signal-on-dark: #E8922D;
+  --status-ok: #3FB67A;
+  --status-ok-soft: rgba(63, 182, 122, 0.16);
+  --focus: #E8922D;
+  --map-filter: grayscale(0.45) brightness(0.75) contrast(1.08);
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-ui: 2px;
 }
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-recessed: var(--recessed);
+  --color-contrast: var(--contrast);
+  --color-contrast-surface: var(--contrast-surface);
+  --color-contrast-line: var(--contrast-line);
+  --color-contrast-ink: var(--contrast-ink);
+  --color-contrast-muted: var(--contrast-muted);
   --color-ink: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-on-dark: var(--accent-on-dark);
   --color-on-accent: var(--on-accent);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-signal-on-dark: var(--signal-on-dark);
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-soft: var(--status-ok-soft);
+  --color-status-ok-on-dark: var(--status-ok-on-dark);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 }
+
 :root {
   --measure: 42rem;
   --jamstacks-font-family: var(--font-sans);
   --jamstacks-color-text: var(--text);
   --jamstacks-color-background: var(--surface);
   --jamstacks-color-primary: var(--accent);
-  --jamstacks-color-border: var(--line);
+  --jamstacks-color-border: var(--line-strong);
   --jamstacks-color-muted: var(--muted);
   --jamstacks-color-link: var(--accent-ink);
   --jamstacks-border-radius: var(--radius-ui);
   --jamstacks-control-height: 2.75rem;
   --jamstacks-spacing: 1rem;
-  --jamstacks-form-max-width: 40rem;
+  --jamstacks-form-max-width: 44rem;
   --jamstacks-toggle-color: var(--text);
   --jamstacks-toggle-dark-color: var(--text);
-  --jamstacks-toggle-border: var(--line);
+  --jamstacks-toggle-border: var(--line-strong);
   --jamstacks-toggle-background: var(--surface);
-  --jamstacks-toggle-dark-background: var(--surface);
+  --jamstacks-toggle-dark-background: var(--recessed);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    line-height: 1.6;
+  }
+  main {
+    min-height: 65vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+  a {
+    text-underline-offset: 0.22em;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [aria-current="page"]:not(.button) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  /* Precision 3px top instrument rail on the sticky header */
+  .header-rail {
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      var(--accent) 68%,
+      var(--signal) 68%,
+      var(--signal) 82%,
+      var(--line-strong) 82%,
+      var(--line-strong) 100%
+    );
+  }
+
+  /* Dual-scale engineering blueprint drafting grid (24px minor + 120px major + ambient depth) */
+  .blueprint-grid {
+    background-image:
+      var(--hero-glow),
+      linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: center, center, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  }
+
+  /* Night control-room console grid with subtle backlit cobalt & amber radiance */
+  .blueprint-grid-dark {
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(30, 82, 136, 0.24), transparent 46%),
+      radial-gradient(circle at 86% 84%, rgba(232, 146, 45, 0.11), transparent 42%),
+      linear-gradient(to right, rgba(130, 185, 240, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(130, 185, 240, 0.1) 1px, transparent 1px),
+      linear-gradient(to right, rgba(154, 168, 184, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(154, 168, 184, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: center, center, -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  }
+
+  /* Subtle diagonal machined grain for recessed concrete/steel bands */
+  .surface-recessed-grain {
+    background-color: var(--recessed);
+    background-image: var(--recessed-texture);
+  }
+
+  /* Armored cobalt bulkhead surface with subtle drafting grid + radial depth */
+  .surface-armored-cobalt {
+    background-color: var(--accent);
+    background-image:
+      radial-gradient(circle at 92% 14%, rgba(232, 146, 45, 0.2), transparent 46%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+  }
+
+  /* Crisp 45-degree technical safety/zone hatch trim bar */
+  .hazard-trim {
+    height: 6px;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--signal) 0 6px,
+      transparent 6px 12px
+    );
+    opacity: 0.85;
+  }
+
+  .hazard-trim-on-dark {
+    height: 5px;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--signal-on-dark) 0 5px,
+      rgba(232, 146, 45, 0.18) 5px 10px
+    );
+  }
+
+  /* Machined equipment spec plate with recessed depth & top bevel highlight */
+  .spec-plate {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-top: 2.5px solid var(--line-strong);
+    border-radius: var(--radius-ui);
+    box-shadow: var(--plate-shadow), inset 0 1px 0 var(--plate-highlight);
+  }
+
+  /* Intentional chamfered corner on featured spec plates with crisp diagonal bevel line */
+  .spec-plate-chamfer {
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  }
+  .spec-plate-chamfer::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    background: linear-gradient(
+      225deg,
+      transparent 44%,
+      var(--signal-on-dark) 45%,
+      var(--signal-on-dark) 54%,
+      transparent 55%
+    );
+    z-index: 5;
+  }
+
+  /* Bolted dark rack-mount hardware bay */
+  .rack-bay {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 28%),
+      var(--contrast-surface);
+    border: 1.5px solid var(--contrast-line);
+    box-shadow: 0 4px 0 rgba(4, 7, 11, 0.45), inset 0 1px 0 rgba(236, 240, 244, 0.08);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .rack-bay:hover {
+    border-color: var(--signal-on-dark);
+  }
+
+  /* Viewfinder corner-bracket frame around diagrams, maps, and monitor consoles */
+  .viewport-bezel {
+    position: relative;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    box-shadow: var(--plate-shadow);
+  }
+  .viewport-bezel::before,
+  .viewport-bezel::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .viewport-bezel::before {
+    top: -2px;
+    left: -2px;
+    border-top: 2.5px solid var(--signal);
+    border-left: 2.5px solid var(--signal);
+  }
+  .viewport-bezel::after {
+    right: -2px;
+    bottom: -2px;
+    border-right: 2.5px solid var(--signal);
+    border-bottom: 2.5px solid var(--signal);
+  }
+
+  /* Slotted hardware mounting rivet */
+  .spec-rivet {
+    position: relative;
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    border: 1.25px solid var(--line-strong);
+    background: radial-gradient(circle at 35% 35%, var(--surface), var(--recessed) 75%);
+    flex-shrink: 0;
+  }
+  .spec-rivet::after {
+    content: "";
+    position: absolute;
+    inset: 3px 1px;
+    background: var(--line-strong);
+    transform: rotate(-35deg);
+    opacity: 0.75;
+  }
+
+  /* Instrument status LED pips */
+  .led-pip-ok {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--status-ok);
+    box-shadow: var(--led-glow-ok);
+    flex-shrink: 0;
+  }
+  .led-pip-signal {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--signal-on-dark);
+    box-shadow: var(--led-glow-signal);
+    flex-shrink: 0;
+  }
+  .led-pip-accent {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--accent-on-dark);
+    box-shadow: 0 0 8px rgba(104, 168, 232, 0.55);
+    flex-shrink: 0;
+  }
+  .led-pip-neutral {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--line-strong);
+    flex-shrink: 0;
+  }
+
+  /* Subtle monitor scanline overlay layer (use on a dedicated overlay div so it layers over blueprint-grid) */
+  .scanline-overlay {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(18, 24, 32, 0.04) 3px 4px
+    );
+  }
+  :where(.dark) .scanline-overlay {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(236, 240, 244, 0.035) 3px 4px
+    );
+  }
+
+  /* Theme-matched hero artwork switching across OS preference and explicit toggle */
+  .hero-art-light {
+    display: block;
+  }
+  .hero-art-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .hero-art-light {
+      display: none;
+    }
+    :root:not(.light) .hero-art-dark {
+      display: block;
+    }
+  }
+  :root.dark .hero-art-light {
+    display: none;
+  }
+  :root.dark .hero-art-dark {
+    display: block;
+  }
+
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.35rem;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius-ui);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 rgba(12, 20, 30, 0.16);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  /* Precision corner pip on primary machined buttons */
+  .button::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .button:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .button-quiet {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--line-strong);
+    box-shadow: inset 0 1px 0 var(--plate-highlight), 0 2px 0 rgba(12, 20, 30, 0.08);
+  }
+
+  .button-quiet:hover:not(:disabled) {
+    background: var(--recessed);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .button-on-dark {
+    background: #FFFFFF;
+    color: #111821;
+    border-color: #FFFFFF;
+    box-shadow: 0 3px 0 rgba(6, 10, 16, 0.35);
+  }
+
+  .button-on-dark:hover:not(:disabled) {
+    background: #E5E8E3;
+    border-color: #E5E8E3;
+    color: #111821;
+  }
+
+  .text-link {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .eyebrow-on-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--signal-on-dark);
+  }
+
+  .eyebrow-on-dark::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: 0.75rem 1rem;
+    z-index: 200;
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
-.enquiry__host { display: block; }
-.enquiry__status { margin-top: 1rem; color: var(--muted); }
-.enquiry[data-state="present"] > .enquiry__status { display: none; }
+
+/* Native FAQ disclosure styling with progressive ::details-content slide animation */
+details.faq-item {
+  border-left: 3px solid var(--line-strong);
+  transition: border-color 160ms ease;
+}
+details.faq-item[open] {
+  border-left-color: var(--signal);
+}
+details.faq-item > summary {
+  list-style: none;
+}
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item[open] .faq-plus {
+  display: none;
+}
+details.faq-item:not([open]) .faq-minus {
+  display: none;
+}
+details.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+details.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item::details-content {
+    transition: block-size 0.24s ease, content-visibility 0.24s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.map {
+  background: var(--recessed);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  min-height: 14.5rem;
+  border: 0;
+  filter: var(--map-filter);
+}
+
+.enquiry__host {
+  display: block;
+}
+.enquiry__status {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.enquiry[data-state="present"] > .enquiry__status {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
+
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  nav, .skip-link, .enquiry, button, .no-print, .decor-layer, .header-rail, .hazard-trim, .hazard-trim-on-dark {
+    display: none !important;
+  }
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+  .blueprint-grid, .blueprint-grid-dark, .surface-recessed-grain, .surface-armored-cobalt, .scanline-overlay {
+    background-image: none !important;
+  }
+  .spec-plate, .rack-bay, .viewport-bezel {
+    border-color: #999 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    break-inside: avoid;
+  }
+  .spec-plate-chamfer::after, .viewport-bezel::before, .viewport-bezel::after {
+    display: none !important;
+  }
+  .hero-art-light {
+    display: block !important;
+  }
+  .hero-art-dark {
+    display: none !important;
+  }
+  a {
+    color: inherit;
+  }
 }

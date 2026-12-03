@@ -1,0 +1,29 @@
+{
+  "domain": "cedre-signal.example",
+  "values": {
+    "name": "Cèdre & Signal Guard",
+    "timeZone": "America/Edmonton",
+    "description": "Security upgrades for households and independent stores across Calgary, from visitor screening to driveway coverage and smoke detection.",
+    "headline": "See who arrives. Secure every entrance on your property.",
+    "introduction": "We survey your building, find gaps in coverage, and fit discreet security hardware with a handover that makes everyday use simple.",
+    "email": "consultations@cedre-signal.example",
+    "phone": "+1 403 555 0137",
+    "serviceArea": "Calgary & nearby Foothills communities, including Okotoks, High River, and the southern edge of Airdrie",
+    "address": {
+      "streetAddress": "820 Meridian Road NE",
+      "addressLocality": "Calgary",
+      "addressRegion": "AB",
+      "postalCode": "T2A 2N7",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "10:30–16:00",
+      "tuesday": "10:30–16:00",
+      "wednesday": "",
+      "thursday": "11:00–19:00",
+      "friday": "10:00–15:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

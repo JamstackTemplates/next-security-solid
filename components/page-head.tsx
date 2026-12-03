@@ -1,20 +1,32 @@
 import type { ReactNode } from 'react';
+import { HeroOpticalBackdrop, PerimeterBulkheadEdge } from './artwork/bg-decorations';
 
-/** Heading block for inner pages: eyebrow, large title (use <em> for the accent words) and a lede. */
-export function PageHead({ eyebrow, title, children, id, before }: {
+type PageHeadProps = {
   eyebrow: string;
-  title: ReactNode;
+  title: string;
   children?: ReactNode;
-  id?: string;
-  /** Optional illustration above the eyebrow. */
-  before?: ReactNode;
-}) {
+  footer?: ReactNode;
+};
+
+export function PageHead({ eyebrow, title, children, footer }: PageHeadProps) {
   return (
-    <header className="wrap pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(1.5rem,3vw,2.5rem)]">
-      {before}
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 id={id} className="mt-3 mb-5 max-w-[18ch] text-[clamp(2.6rem,6.5vw,4.6rem)]">{title}</h1>
-      {children ? <div className="max-w-(--measure) text-[clamp(1.08rem,1.6vw,1.22rem)] text-muted">{children}</div> : null}
-    </header>
+    <section className="blueprint-grid relative overflow-hidden bg-recessed/55 pt-10 sm:pt-14">
+      <HeroOpticalBackdrop />
+      <div className="wrap relative z-10 pb-8 sm:pb-10">
+        <div className="border-l-[3px] border-signal pl-4 sm:pl-5">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-2 max-w-4xl text-balance font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+        </div>
+        {children ? (
+          <div className="mt-4 max-w-3xl text-base text-muted sm:text-lg">
+            {children}
+          </div>
+        ) : null}
+        {footer ? <div className="mt-7">{footer}</div> : null}
+      </div>
+      <PerimeterBulkheadEdge topFill="transparent" bottomFill="var(--bg)" />
+    </section>
   );
 }

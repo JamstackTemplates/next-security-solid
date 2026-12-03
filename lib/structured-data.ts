@@ -1,13 +1,54 @@
 import { business } from '../content/business.ts';
+import { packages } from '../content/packages.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
-/** Replace Organization with the appropriate business schema when designing a template. */
+/**
+ * Schema.org JSON-LD for a physical security systems installer (`HomeAndConstructionBusiness`),
+ * deriving its business name from `site.config.json` and its `OfferCatalog` from `content/packages.ts`.
+ */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const packagesUrl = absoluteUrl('/packages/');
+  const openingHoursSpecification = business.hours
+    .filter(entry => entry.opens && entry.closes)
+    .map(entry => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${entry.day}`,
+      opens: entry.opens,
+      closes: entry.closes,
+    }));
+
   return {
-    '@context': 'https://schema.org', '@type': 'Organization',
-    name: business.name, description: business.introduction, email: business.email,
-    ...(business.phone ? { telephone: business.phone } : {}), ...(url ? { url } : {}),
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
+    name: site.name,
+    description: site.description,
+    email: business.email,
+    ...(business.phone ? { telephone: business.phone } : {}),
+    ...(business.address ? { address: business.address } : {}),
+    ...(business.serviceArea ? { areaServed: business.serviceArea } : {}),
+    ...(url ? { url } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Installed Security Packages',
+      itemListElement: packages.map(pkg => ({
+        '@type': 'Offer',
+        sku: pkg.code,
+        price: pkg.installedPriceUsd,
+        priceCurrency: 'USD',
+        availability: pkg.availability === 'unavailable'
+          ? 'https://schema.org/OutOfStock'
+          : 'https://schema.org/InStock',
+        ...(packagesUrl ? { url: `${packagesUrl}#${pkg.id}` } : {}),
+        itemOffered: {
+          '@type': 'Service',
+          name: pkg.name,
+          description: pkg.summary,
+        },
+      })),
+    },
   };
 }
 

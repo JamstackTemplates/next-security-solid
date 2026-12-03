@@ -32,8 +32,7 @@ the surrounding words as their own literal. Don't add `id` or `data-*` attribute
 ids are for anchors and accessibility only. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -81,3 +80,15 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## File ownership
+
+- `site.config.json`: Public business name (`name`), meta description (`description`), `domain`, `timeZone`, and optional `jamstacks.siteId`/`cdnUrl`.
+- `content/business.ts`: Portal setup literals for the homepage headline and introduction, contact email, optional phone, map address, service area and showroom schedule. Also holds Contact page enquiry guidance.
+- `content/packages.ts`: All installed security packages (`SecurityPackage`), pricing, availability, featured Home flags, and validator.
+- `content/addons.ts`: Optional hardware add-ons (`HardwareAddon`) and validator.
+- `content/faq.ts`: Technical FAQ entries (`FaqItem`) and validator.
+- `app/**/page.tsx` and `app/not-found.tsx`: Page-specific headings, prose, labels, and per-page metadata.
+- `components/artwork/`: Bespoke inline SVG diagrams (`brand-and-icons.tsx`, `bg-decorations.tsx`, `hardware-diagrams.tsx`, `system-topologies.tsx`).
+- `public/`: Theme-matched hero perimeter illustrations (`hero-perimeter-light.webp`, `hero-perimeter-dark.webp`) and social card (`og.png`).
+- `app/tailwind.input.css`: Colour tokens (light, automatic dark, explicit dark), typography mappings, blueprint grid textures, spec-plate styles, and print/reduced-motion rules.

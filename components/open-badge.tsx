@@ -12,5 +12,15 @@ export function OpenBadge({ hours }: { hours: readonly OpeningHours[] }) {
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, [hours]);
-  return <span>{label}</span>;
+  const pipClass = label.startsWith('Open')
+    ? 'led-pip-ok'
+    : label.startsWith('Closed')
+      ? 'led-pip-signal'
+      : 'led-pip-neutral';
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span className={pipClass} aria-hidden="true" />
+      <span>{label}</span>
+    </span>
+  );
 }
